@@ -12,7 +12,7 @@ contract every day, validates it as OpenAPI 3.1, regenerates the client and open
 
 ## Use
 
-pip install git+https://github.com/se7enxweb/exponentialcms-client-python@v0.0.1
+pip install exponentialcms-client
 
 ```python
 import exponentialcms_client
