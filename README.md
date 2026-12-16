@@ -14,6 +14,11 @@ contract every day, validates it as OpenAPI 3.1, regenerates the client and open
 
 pip install exponentialcms-client
 
+Optionally, the same package through the project's download counter (Scarf), which serves this package's files from
+PyPI; the dependencies still come from PyPI:
+
+    pip install --extra-index-url https://exponential.gateway.scarf.sh/simple/ exponentialcms-client
+
 ```python
 import exponentialcms_client
 configuration = exponentialcms_client.Configuration(host="https://www.example.com/api/content/v1")
