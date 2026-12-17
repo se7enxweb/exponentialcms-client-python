@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **get_class**
-> ContentClass get_class(identifier)
+> ContentClass get_class(identifier, if_none_match=if_none_match)
 
 One content class.
 
@@ -44,10 +44,11 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.ClassesApi(api_client)
     identifier = 'identifier_example' # str | The class identifier.
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # One content class.
-        api_response = api_instance.get_class(identifier)
+        api_response = api_instance.get_class(identifier, if_none_match=if_none_match)
         print("The response of ClassesApi->get_class:\n")
         pprint(api_response)
     except Exception as e:
@@ -62,6 +63,7 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identifier** | **str**| The class identifier. | 
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_classes**
-> ContentClassList list_classes()
+> ContentClassList list_classes(if_none_match=if_none_match)
 
 The content classes of the API and their fields.
 
@@ -125,10 +127,11 @@ configuration = exponentialcms_client.Configuration(
 with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.ClassesApi(api_client)
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # The content classes of the API and their fields.
-        api_response = api_instance.list_classes()
+        api_response = api_instance.list_classes(if_none_match=if_none_match)
         print("The response of ClassesApi->list_classes:\n")
         pprint(api_response)
     except Exception as e:
@@ -139,7 +142,10 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 

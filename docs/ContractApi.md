@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **get_open_api_document**
-> object get_open_api_document()
+> object get_open_api_document(if_none_match=if_none_match)
 
 This document (also at /api/openapi.json).
 
@@ -42,10 +42,11 @@ configuration = exponentialcms_client.Configuration(
 with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.ContractApi(api_client)
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # This document (also at /api/openapi.json).
-        api_response = api_instance.get_open_api_document()
+        api_response = api_instance.get_open_api_document(if_none_match=if_none_match)
         print("The response of ContractApi->get_open_api_document:\n")
         pprint(api_response)
     except Exception as e:
@@ -56,7 +57,10 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -82,7 +86,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_version**
-> Version get_version()
+> Version get_version(if_none_match=if_none_match)
 
 The API version, the kernel version and the schema hashes.
 
@@ -116,10 +120,11 @@ configuration = exponentialcms_client.Configuration(
 with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.ContractApi(api_client)
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # The API version, the kernel version and the schema hashes.
-        api_response = api_instance.get_version()
+        api_response = api_instance.get_version(if_none_match=if_none_match)
         print("The response of ContractApi->get_version:\n")
         pprint(api_response)
     except Exception as e:
@@ -130,7 +135,10 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
