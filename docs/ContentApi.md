@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_children**
-> ContentPage list_children(location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, sort=sort, order=order, var_class=var_class, depth=depth)
+> ContentPage list_children(location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, sort=sort, order=order, var_class=var_class, depth=depth, if_none_match=if_none_match)
 
 The content below a location.
 
@@ -318,10 +318,11 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
     order = 'order_example' # str | ASC or DESC (with sort). (optional)
     var_class = 'var_class_example' # str | Comma separated class identifiers: only these. (optional)
     depth = 56 # int | How deep (default 1: the children). (optional)
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # The content below a location.
-        api_response = api_instance.list_children(location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, sort=sort, order=order, var_class=var_class, depth=depth)
+        api_response = api_instance.list_children(location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, sort=sort, order=order, var_class=var_class, depth=depth, if_none_match=if_none_match)
         print("The response of ContentApi->list_children:\n")
         pprint(api_response)
     except Exception as e:
@@ -345,6 +346,7 @@ Name | Type | Description  | Notes
  **order** | **str**| ASC or DESC (with sort). | [optional] 
  **var_class** | **str**| Comma separated class identifiers: only these. | [optional] 
  **depth** | **int**| How deep (default 1: the children). | [optional] 
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -373,9 +375,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resolve_path**
-> Content resolve_path(path, lang=lang, image_aliases=image_aliases, if_none_match=if_none_match)
+> Content resolve_path(url_alias=url_alias, path=path, lang=lang, image_aliases=image_aliases, if_none_match=if_none_match)
 
 The content at a URL alias of the site (/about/company).
+
+Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
 
 ### Example
 
@@ -407,14 +411,15 @@ configuration = exponentialcms_client.Configuration(
 with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.ContentApi(api_client)
-    path = 'path_example' # str | The URL alias; / is the root of the siteaccess.
+    url_alias = 'url_alias_example' # str | The URL alias; / is the root of the siteaccess. (optional)
+    path = 'path_example' # str | Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. (optional)
     lang = 'lang_example' # str | The translation to read (eng-GB); default: the siteaccess languages in order. (optional)
     image_aliases = 'image_aliases_example' # str | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). (optional)
     if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # The content at a URL alias of the site (/about/company).
-        api_response = api_instance.resolve_path(path, lang=lang, image_aliases=image_aliases, if_none_match=if_none_match)
+        api_response = api_instance.resolve_path(url_alias=url_alias, path=path, lang=lang, image_aliases=image_aliases, if_none_match=if_none_match)
         print("The response of ContentApi->resolve_path:\n")
         pprint(api_response)
     except Exception as e:
@@ -428,7 +433,8 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **path** | **str**| The URL alias; / is the root of the siteaccess. | 
+ **url_alias** | **str**| The URL alias; / is the root of the siteaccess. | [optional] 
+ **path** | **str**| Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. | [optional] 
  **lang** | **str**| The translation to read (eng-GB); default: the siteaccess languages in order. | [optional] 
  **image_aliases** | **str**| Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). | [optional] 
  **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
@@ -460,7 +466,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search**
-> ContentPage search(q, var_class=var_class, parent_location_id=parent_location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor)
+> ContentPage search(q, var_class=var_class, parent_location_id=parent_location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, if_none_match=if_none_match)
 
 Search with the search engine of the site.
 
@@ -502,10 +508,11 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
     limit = 56 # int | Items per page (rest.ini DefaultLimit, at most MaxLimit). (optional)
     offset = 56 # int | Items to skip. (optional)
     cursor = 'cursor_example' # str | The nextCursor of the page before (instead of offset). (optional)
+    if_none_match = 'if_none_match_example' # str | The ETag of an answer the client has: 304 when it is still current. (optional)
 
     try:
         # Search with the search engine of the site.
-        api_response = api_instance.search(q, var_class=var_class, parent_location_id=parent_location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor)
+        api_response = api_instance.search(q, var_class=var_class, parent_location_id=parent_location_id, lang=lang, image_aliases=image_aliases, limit=limit, offset=offset, cursor=cursor, if_none_match=if_none_match)
         print("The response of ContentApi->search:\n")
         pprint(api_response)
     except Exception as e:
@@ -527,6 +534,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Items per page (rest.ini DefaultLimit, at most MaxLimit). | [optional] 
  **offset** | **int**| Items to skip. | [optional] 
  **cursor** | **str**| The nextCursor of the page before (instead of offset). | [optional] 
+ **if_none_match** | **str**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 

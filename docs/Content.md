@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **url** | **str** | The address on the site, in this siteaccess. | 
 **location** | [**Location**](Location.md) |  | 
 **href** | **str** | This content in the API. | 
-**fields** | **Dict[str, object]** |  | 
+**fields** | **object** |  | 
 
 ## Example
 
