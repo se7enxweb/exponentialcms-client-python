@@ -26,7 +26,8 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; echo "::error::run scripts/generate.sh and commit the result"; exit 1; fi
 
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not offered for ubuntu-latest (26.04) by setup-python; 24.04 still has every version of the matrix
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python: ["3.9", "3.12", "3.13"]
