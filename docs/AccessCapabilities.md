@@ -1,12 +1,13 @@
 # AccessCapabilities
 
+The answer of access.capabilities: one item per node asked for, in the order asked, each node once.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**signed_in** | **bool** |  | 
-**nodes** | [**List[AccessNode]**](AccessNode.md) |  | 
+**signed_in** | **bool** | The request runs as a signed-in user (false: the anonymous user). | 
+**nodes** | [**List[AccessNode]**](AccessNode.md) | One per distinct node id asked for, in the order of nodeIds. | 
 
 ## Example
 

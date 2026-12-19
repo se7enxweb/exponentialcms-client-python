@@ -151,6 +151,8 @@ docs/EditorialContentResult.md
 docs/EditorialDiff.md
 docs/EditorialDiffField.md
 docs/EditorialDraftsCreateRequest.md
+docs/EditorialDraftsPublishRequest.md
+docs/EditorialDraftsUpdateRequest.md
 docs/EditorialEditing.md
 docs/EditorialEditingItem.md
 docs/EditorialField.md
@@ -614,6 +616,8 @@ exponentialcms_client/models/editorial_content_result.py
 exponentialcms_client/models/editorial_diff.py
 exponentialcms_client/models/editorial_diff_field.py
 exponentialcms_client/models/editorial_drafts_create_request.py
+exponentialcms_client/models/editorial_drafts_publish_request.py
+exponentialcms_client/models/editorial_drafts_update_request.py
 exponentialcms_client/models/editorial_editing.py
 exponentialcms_client/models/editorial_editing_item.py
 exponentialcms_client/models/editorial_field.py
@@ -880,4 +884,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_editorial_drafts_publish_request.py
+test/test_editorial_drafts_update_request.py
 tox.ini
