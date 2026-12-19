@@ -1,11 +1,12 @@
 # AccessChecks
 
+The answer of access.check: one item per module/function pair asked for, in the order asked, each pair once.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | [**List[AccessResult]**](AccessResult.md) |  | 
+**items** | [**List[AccessResult]**](AccessResult.md) | One per distinct pair of functions, in its order. | 
 
 ## Example
 

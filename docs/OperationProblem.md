@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **code** | **str** |  | 
 **request_id** | **str** |  | [optional] 
 **errors** | [**List[OperationProblemErrorsInner]**](OperationProblemErrorsInner.md) | With code invalid (and some others): what failed, as sentences or as field and message. | [optional] 
+**current_version** | **int** | With code conflict of a publish with expectedVersion: the version published now. | [optional] 
 
 ## Example
 

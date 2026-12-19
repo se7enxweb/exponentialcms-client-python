@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**editorial_drafts_discard**](EditorialApi.md#editorial_drafts_discard) | **POST** /editorial/objects/{objectId}/versions/{version}/discard | Discards a draft the requester may remove.
 [**editorial_drafts_form**](EditorialApi.md#editorial_drafts_form) | **GET** /editorial/objects/{objectId}/versions/{version}/form | What the edit form of a draft of the requester shows (content/edit/edit.tpl): the object, its class, the language, the fields with their datatype and stored value, and the session&#39;s form token. The form posts to content/edit.
 [**editorial_drafts_publish**](EditorialApi.md#editorial_drafts_publish) | **POST** /editorial/objects/{objectId}/versions/{version}/publish | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
+[**editorial_drafts_update**](EditorialApi.md#editorial_drafts_update) | **PATCH** /editorial/objects/{objectId}/versions/{version} | Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
 [**editorial_editing**](EditorialApi.md#editorial_editing) | **GET** /editorial/objects/{objectId}/editing | Who is editing an object: its drafts changed in the last hour, by version, language and author id.
 [**editorial_inbox**](EditorialApi.md#editorial_inbox) | **GET** /editorial/inbox | The collaboration inbox of the requester: approvals and other items, newest first.
 [**editorial_location_add**](EditorialApi.md#editorial_location_add) | **POST** /editorial/objects/{objectId}/locations | Places content at one more location (GraphQL addLocation).
@@ -556,7 +557,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editorial_drafts_create**
-> EditorialVersion editorial_drafts_create(object_id, editorial_drafts_create_request=editorial_drafts_create_request)
+> EditorialVersion editorial_drafts_create(object_id, if_match=if_match, editorial_drafts_create_request=editorial_drafts_create_request)
 
 Creates a draft of an object, from the current or a given version, in a language.
 
@@ -594,11 +595,12 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = exponentialcms_client.EditorialApi(api_client)
     object_id = 56 # int | 
+    if_match = 'if_match_example' # str | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
     editorial_drafts_create_request = exponentialcms_client.EditorialDraftsCreateRequest() # EditorialDraftsCreateRequest |  (optional)
 
     try:
         # Creates a draft of an object, from the current or a given version, in a language.
-        api_response = api_instance.editorial_drafts_create(object_id, editorial_drafts_create_request=editorial_drafts_create_request)
+        api_response = api_instance.editorial_drafts_create(object_id, if_match=if_match, editorial_drafts_create_request=editorial_drafts_create_request)
         print("The response of EditorialApi->editorial_drafts_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -613,6 +615,7 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **object_id** | **int**|  | 
+ **if_match** | **str**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
  **editorial_drafts_create_request** | [**EditorialDraftsCreateRequest**](EditorialDraftsCreateRequest.md)|  | [optional] 
 
 ### Return type
@@ -632,7 +635,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Creates a draft of an object, from the current or a given version, in a language. |  * X-Exponential-Schema -  <br>  |
+**200** | Creates a draft of an object, from the current or a given version, in a language. |  * ETag -  <br>  * X-Exponential-Schema -  <br>  |
 **400** | A parameter is not valid. |  -  |
 **401** | The key or token is not valid. |  -  |
 **403** | Not allowed for this user. |  -  |
@@ -819,11 +822,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editorial_drafts_publish**
-> EditorialScheduleResult editorial_drafts_publish(object_id, version)
+> EditorialScheduleResult editorial_drafts_publish(object_id, version, if_match=if_match, editorial_drafts_publish_request=editorial_drafts_publish_request)
 
 Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
 
-Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
 
 ### Example
 
@@ -831,6 +834,7 @@ Optional: part of the feature set editorial; a site that has not switched it on 
 
 ```python
 import exponentialcms_client
+from exponentialcms_client.models.editorial_drafts_publish_request import EditorialDraftsPublishRequest
 from exponentialcms_client.models.editorial_schedule_result import EditorialScheduleResult
 from exponentialcms_client.rest import ApiException
 from pprint import pprint
@@ -857,10 +861,12 @@ with exponentialcms_client.ApiClient(configuration) as api_client:
     api_instance = exponentialcms_client.EditorialApi(api_client)
     object_id = 56 # int | 
     version = 56 # int | 
+    if_match = 'if_match_example' # str | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+    editorial_drafts_publish_request = exponentialcms_client.EditorialDraftsPublishRequest() # EditorialDraftsPublishRequest |  (optional)
 
     try:
         # Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
-        api_response = api_instance.editorial_drafts_publish(object_id, version)
+        api_response = api_instance.editorial_drafts_publish(object_id, version, if_match=if_match, editorial_drafts_publish_request=editorial_drafts_publish_request)
         print("The response of EditorialApi->editorial_drafts_publish:\n")
         pprint(api_response)
     except Exception as e:
@@ -876,6 +882,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **object_id** | **int**|  | 
  **version** | **int**|  | 
+ **if_match** | **str**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
+ **editorial_drafts_publish_request** | [**EditorialDraftsPublishRequest**](EditorialDraftsPublishRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -887,18 +895,113 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply). |  * X-Exponential-Schema -  <br>  |
+**200** | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply). |  * ETag -  <br>  * X-Exponential-Schema -  <br>  |
 **400** | A parameter is not valid. |  -  |
 **401** | The key or token is not valid. |  -  |
-**403** | Not allowed for this user. |  -  |
-**404** | Not there, or not readable by this user. |  -  |
+**403** | A problem: forbidden, insufficient_scope. |  -  |
+**404** | A problem: not_found. |  -  |
+**409** | A problem: conflict, not_a_draft. |  -  |
+**412** | A problem: conflict. |  -  |
+**429** | Over the rate limit; see Retry-After. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **editorial_drafts_update**
+> EditorialVersion editorial_drafts_update(object_id, version, editorial_drafts_update_request, if_match=if_match)
+
+Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+
+The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+
+### Example
+
+* Bearer Authentication (bearer):
+
+```python
+import exponentialcms_client
+from exponentialcms_client.models.editorial_drafts_update_request import EditorialDraftsUpdateRequest
+from exponentialcms_client.models.editorial_version import EditorialVersion
+from exponentialcms_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = exponentialcms_client.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: bearer
+configuration = exponentialcms_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with exponentialcms_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = exponentialcms_client.EditorialApi(api_client)
+    object_id = 56 # int | 
+    version = 56 # int | 
+    editorial_drafts_update_request = exponentialcms_client.EditorialDraftsUpdateRequest() # EditorialDraftsUpdateRequest | 
+    if_match = 'if_match_example' # str | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. (optional)
+
+    try:
+        # Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+        api_response = api_instance.editorial_drafts_update(object_id, version, editorial_drafts_update_request, if_match=if_match)
+        print("The response of EditorialApi->editorial_drafts_update:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EditorialApi->editorial_drafts_update: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_id** | **int**|  | 
+ **version** | **int**|  | 
+ **editorial_drafts_update_request** | [**EditorialDraftsUpdateRequest**](EditorialDraftsUpdateRequest.md)|  | 
+ **if_match** | **str**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
+
+### Return type
+
+[**EditorialVersion**](EditorialVersion.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft). |  * ETag -  <br>  * X-Exponential-Schema -  <br>  |
+**400** | A problem: bad_request. |  -  |
+**401** | The key or token is not valid. |  -  |
+**403** | A problem: forbidden, insufficient_scope. |  -  |
+**404** | A problem: not_found. |  -  |
+**409** | A problem: not_a_draft. |  -  |
+**412** | A problem: conflict. |  -  |
+**422** | A problem: invalid. |  -  |
 **429** | Over the rate limit; see Retry-After. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -2457,7 +2560,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | One version of an object. |  * X-Exponential-Schema -  <br>  |
+**200** | One version of an object. |  * ETag -  <br>  * X-Exponential-Schema -  <br>  |
 **304** | Not modified: the ETag of If-None-Match is current. |  -  |
 **400** | A parameter is not valid. |  -  |
 **401** | The key or token is not valid. |  -  |

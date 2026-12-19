@@ -1,23 +1,24 @@
 # AccessNode
 
+What the requester may do with one node. A node the requester may not read, or that does not exist, answers read: false and every other member false or empty, so the two cannot be told apart.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**node_id** | **int** |  | 
-**read** | **bool** |  | 
-**edit** | **bool** |  | 
-**remove** | **bool** |  | 
-**hide** | **bool** |  | 
-**move** | **bool** | Move it away (where to is checked per target). | 
-**add_location** | **bool** |  | 
-**remove_location** | **bool** |  | 
-**create** | **bool** | Create something below it. | 
-**create_classes** | **List[str]** | The classes the requester may create below it (identifiers). | 
-**edit_languages** | **List[str]** | The languages of the content the requester may edit (locales). | 
-**create_languages** | **List[str]** | The languages the requester may add a translation in. | 
-**diff** | **bool** | Compare its versions. | 
+**node_id** | **int** | The node asked for. | 
+**read** | **bool** | Read it (content/read with its limitations). | 
+**edit** | **bool** | Edit its content (content/edit). | 
+**remove** | **bool** | Remove it (content/remove). | 
+**hide** | **bool** | Hide and reveal it (content/hide). | 
+**move** | **bool** | Move it away (content/move; where to is checked per target). | 
+**add_location** | **bool** | Place its content at one more location. | 
+**remove_location** | **bool** | Remove this location of its content. | 
+**create** | **bool** | Create something below it: true exactly when createClasses is not empty. | 
+**create_classes** | **List[str]** | The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none. | 
+**edit_languages** | **List[str]** | The locales of the translations of its content the requester may edit (eng-GB ...). | 
+**create_languages** | **List[str]** | The locales the requester may add a translation of its content in. | 
+**diff** | **bool** | Compare the versions of its content (content/diff). | 
 
 ## Example
 
