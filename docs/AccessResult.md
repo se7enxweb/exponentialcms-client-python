@@ -1,13 +1,14 @@
 # AccessResult
 
+Whether the requester holds one module function.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**module** | **str** |  | 
-**function** | **str** |  | 
-**access** | **str** | limited: by sections, subtrees, classes or the like, which are not answered. | 
+**module** | **str** | The module asked for (content). | 
+**function** | **str** | The function asked for (create). | 
+**access** | **str** | yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist. | 
 
 ## Example
 
